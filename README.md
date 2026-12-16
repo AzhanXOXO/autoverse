@@ -63,6 +63,14 @@ Email sign-up / sign-in works without any setup.
   bulk price change (with undo), "Write with AI" car descriptions, order search/filters/details,
   customers list with history, promo codes (create, pause, expiry), activity log and CSV export (opens in Excel).
 
+## Languages (English, اردو, 日本語)
+
+- Pick a language from the globe button in the header, or in Settings → Language. The choice is remembered.
+- **Urdu** uses the Nastaliq font and a right-to-left layout; **Japanese** uses Noto Sans JP.
+- Car names, part numbers and prices stay in English letters so they match real listings.
+- With Gemini or Claude switched on, **AutoBot replies in the chosen language** (Urdu script or Japanese).
+- All translations live in `js/i18n.js` — add a line there to translate a new phrase.
+
 ## Login page photo
 
 The login page uses a full-height photo (`img/login.jpg`, white Mercedes-AMG GT at night,
@@ -86,6 +94,7 @@ js/assistant.js       AutoBot chat: offline brain + Gemini / Claude AI
 js/auth.js            login, sign-up, Google sign-in, intro timeline
 js/config.js          Google Client ID + options
 js/config.local.js    your private API key (not uploaded to GitHub)
+js/i18n.js            languages: English, Urdu, Japanese
 js/data/images.js     list of downloaded photos (filled by the tool)
 tools/                photo download script
 js/app.js             header, search palette, guided tour, shortcuts, routes

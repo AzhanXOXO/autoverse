@@ -36,6 +36,7 @@ function renderShell() {
     <nav class="nav" id="mainNav" aria-label="Main">${NAV.map(([h, ic, l]) => `<a href="#${h}" data-nav="${h}">${icon(ic, 17)}<span>${l}</span></a>`).join('')}</nav>
     <div class="header-actions">
       <button class="search-trigger" id="searchBtn" aria-label="Search (press /)">${icon('search', 18)}<span class="lbl">Search cars & parts…</span><kbd>/</kbd></button>
+      ${I18N.menu()}
       <button class="icon-btn" id="themeBtn"></button>
       <a class="icon-btn" href="#/wishlist" id="wishBtn" aria-label="Wishlist">${icon('heart')}<span class="count-badge" id="wishCount"></span></a>
       <a class="icon-btn" href="#/cart" id="cartBtn" aria-label="Cart">${icon('cart')}<span class="count-badge" id="cartCount"></span></a>
@@ -74,6 +75,7 @@ function renderShell() {
   // header wiring
   $('#searchBtn').onclick = () => Palette.open();
   $('#themeBtn').onclick = toggleTheme;
+  I18N.wireMenu();
   const acct = $('#acct');
   $('#acctBtn').onclick = (e) => { e.stopPropagation(); const open = acct.classList.toggle('open'); $('#acctBtn').setAttribute('aria-expanded', open); if (open) $('.dropdown-menu a', acct).focus(); };
   document.addEventListener('click', (e) => { if (!acct.contains(e.target)) { acct.classList.remove('open'); $('#acctBtn').setAttribute('aria-expanded', 'false'); } });
@@ -324,6 +326,7 @@ function onRoute() {
 
 /* ---------------- Boot ---------------- */
 DB.init();
+I18N.init();
 renderShell();
 Bot.init();
 Bus.on('store', updateBadges);

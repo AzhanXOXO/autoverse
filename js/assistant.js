@@ -144,7 +144,7 @@ Rules:
 - Check every requirement (seats, fuel, body type, budget) against the catalogue numbers before recommending.
 - When you mention a catalogue item, write its tag exactly like [[car:ID]] or [[part:ID]] — the app turns tags into clickable cards. Mention at most 4 items.
 - Keep answers short: 2–6 sentences or a few bullets. Prices are in Pakistani Rupees (use lacs/crore).
-- Reply in the same language the user writes in. If they write Urdu or Roman Urdu, reply in Roman Urdu (Latin letters), never in Hindi/Devanagari script.
+- If the app context names a website language, reply in that language. Otherwise reply in the same language the user writes in; for Urdu or Roman Urdu reply in Roman Urdu (Latin letters). Never use Hindi/Devanagari script.
 - For EMI use 30% down payment, 18% yearly markup, 5 years unless the user says otherwise.
 - If a question is not about cars, politely bring the chat back to cars.
 
@@ -153,7 +153,8 @@ ${this.catalogue()}`;
   context() {
     const g = Garage.active();
     const cart = Cart.items().map((i) => `${i.qty}x ${i.id}`).join(', ');
-    return `[App context — user's garage car: ${g ? `${g.year} ${g.make} ${g.model}, odometer ${g.km || 0} km` : 'none'}; cart: ${cart || 'empty'}; page: ${location.hash}]`;
+    const lang = typeof I18N !== 'undefined' && I18N.lang !== 'en' ? ` The website is set to ${LANGS[I18N.lang].label}: reply in ${LANGS[I18N.lang].ai}.` : '';
+    return `[App context — user's garage car: ${g ? `${g.year} ${g.make} ${g.model}, odometer ${g.km || 0} km` : 'none'}; cart: ${cart || 'empty'}; page: ${location.hash}.${lang}]`;
   },
 };
 

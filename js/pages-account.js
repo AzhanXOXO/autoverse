@@ -234,6 +234,10 @@ Pages.settings = () => {
         <div class="radio-cards" style="grid-template-columns:repeat(3,1fr)" role="radiogroup" aria-label="Theme">
           ${[['light', 'sun', 'Light'], ['dark', 'moon', 'Dark'], ['system', 'settings', 'Same as device']].map(([v, ic, l]) => `<label class="radio-card"><input type="radio" name="theme" value="${v}" ${s.theme === v ? 'checked' : ''}>${icon(ic)} ${l}</label>`).join('')}
         </div></div>
+      <div><h3>${icon('globe', 18)} Language</h3><p class="small muted" style="margin-top:0">Choose the language of the whole website.</p>
+        <div class="radio-cards lang-cards" style="grid-template-columns:repeat(3,1fr);max-width:620px" role="radiogroup" aria-label="Language" data-no-i18n>
+          ${Object.entries(LANGS).map(([k, L]) => `<label class="radio-card" lang="${k}"><input type="radio" name="lang" value="${k}" ${I18N.lang === k ? 'checked' : ''}> ${L.label}</label>`).join('')}
+        </div></div>
       <div><h3>Text size</h3><div class="seg" role="group" aria-label="Text size">${[['s', 'Small'], ['m', 'Normal'], ['l', 'Large']].map(([v, l]) => `<button data-font="${v}" aria-pressed="${s.font === v}" style="padding:8px 16px">${l}</button>`).join('')}</div></div>
       <div><h3>Currency</h3><label class="sr-only" for="curSel">Currency</label>
         <select id="curSel" style="max-width:320px">${Object.keys(RATES).map((k) => `<option value="${k}" ${s.currency === k ? 'selected' : ''}>${k} — ${{ PKR: 'Pakistani Rupee', SAR: 'Saudi Riyal', AED: 'UAE Dirham', USD: 'US Dollar', EUR: 'Euro' }[k]}</option>`).join('')}</select>
@@ -265,6 +269,7 @@ Pages.settings = () => {
         <button class="btn btn-danger" id="resetBtn">${icon('trash', 16)} Reset demo data</button></div>
     </div></div>`, 'Settings');
   const upd = (patch) => { Store.set('settings', { ...settings(), ...patch }); applySettings(); $('#curEx', main).textContent = money(DB.car('toyota-lc300-gxr-2025').pkr); };
+  $$('input[name=lang]', main).forEach((r) => (r.onchange = () => I18N.set(r.value)));
   $$('input[name=theme]', main).forEach((r) => (r.onchange = () => { upd({ theme: r.value }); toast(`Theme: ${r.value === 'system' ? 'same as device' : r.value}`); }));
   $$('[data-font]', main).forEach((b) => (b.onclick = () => { upd({ font: b.dataset.font }); $$('[data-font]', main).forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
   $('#curSel', main).onchange = (e) => { upd({ currency: e.target.value }); toast('All prices now shown in ' + e.target.value); };

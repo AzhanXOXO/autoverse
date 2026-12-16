@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoVerse — Cars, Spare Parts & Smart Tools</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <meta name="description" content="AutoVerse: browse GCC, European, Japanese and Asian cars, find spare parts that fit your car, compare, calculate EMI and book test drives.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css?v=27">
+  <script>
+    // Apply saved theme before paint (prevents a white flash in dark mode)
+    try {
+      var s = JSON.parse(localStorage.getItem('av_settings') || '{}');
+      var t = s.theme || 'light';
+      if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.font = s.font || 'm';
+      if (s.motion) document.documentElement.dataset.motion = 'reduce';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="header" id="header"></header>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Mobile menu"></aside>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="compare-tray" id="compareTray" aria-live="polite"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- Libraries (charts + maps) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Data -->
+  <script src="js/config.js?v=27"></script>
+  <script src="js/config.local.js?v=27"></script>
+  <script src="js/data/cars.js?v=27"></script>
+  <script src="js/data/images.js?v=27"></script>
+  <script src="js/data/parts.js?v=27"></script>
+
+  <!-- App -->
+  <script src="js/core.js?v=27"></script>
+  <script src="js/state.js?v=27"></script>
+  <script src="js/pages-home.js?v=27"></script>
+  <script src="js/pages-cars.js?v=27"></script>
+  <script src="js/pages-parts.js?v=27"></script>
+  <script src="js/pages-account.js?v=27"></script>
+  <script src="js/pages-tools.js?v=27"></script>
+  <script src="js/pages-admin.js?v=27"></script>
+  <script src="js/smart.js?v=27"></script>
+  <script src="js/assistant.js?v=27"></script>
+  <script src="js/auth.js?v=27"></script>
+  <script src="js/app.js?v=27"></script>
+</body>
+</html>

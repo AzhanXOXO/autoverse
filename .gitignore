@@ -1,0 +1,9 @@
+# Private settings (API keys)
+js/config.local.js
+
+# Local tools
+.claude/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
